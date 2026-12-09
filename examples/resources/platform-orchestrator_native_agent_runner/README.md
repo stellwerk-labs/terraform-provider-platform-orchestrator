@@ -1,9 +1,7 @@
 # Native Agent registration (RC)
 
-> **RC feature:** This page describes Deployment Pipelines in the coordinated
-> release candidate (Provider `2.5.0-rc.1`). Pipelines are not available in the
-> current stable release from `main`. Use matching Pipeline RC components; Native
-> execution requires explicit operator activation.
+> **RC feature:** Use provider `2.5.0-rc.1` with its matching services to evaluate
+> Native Agent Runner registration. Native execution requires explicit operator activation.
 
 Use a new, unassigned logical site's public Agent key and public `rollout-catalogue` export. The file is an envelope containing `supported_protocols`, `capabilities`, and the inner `native_execution` DTO. The example decodes it with `local.catalogue = jsondecode(file(var.approved_inventory_file))`, copies both declaration sets and sends only `jsonencode(local.catalogue.native_execution)` as inventory. Do not pass the entire envelope as `native_execution`. For a public YAML envelope, change the local expression to `yamldecode(file(var.approved_inventory_file))`; the inner DTO still uses `jsonencode(local.catalogue.native_execution)`. The opaque tools digest comes from the real exporter, never this provider. Bundled tooling does not imply connectivity.
 

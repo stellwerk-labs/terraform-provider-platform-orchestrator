@@ -2,12 +2,11 @@
 
 This repo holds the source code for the Platform Orchestrator terraform provider. This allows organizations to configure all platform engineering concerns through infrastructure as code.
 
-## Deployment Pipelines availability (RC)
+## Deployment Pipelines
 
-Deployment Pipelines are an RC feature in [v2.5.0-rc.1](docs/releases/v2.5.0-rc.1.md),
-part of the coordinated Pipeline release candidate. The current stable release
-from `main` does not include Pipelines. Use the matching RC services and clients
-when following Pipeline documentation.
+Deployment Pipeline resources require provider 2.5 and compatible Core and
+Data Plane services. Provider 2.4.0 predates these resources. To use the coordinated
+release candidate, pair [v2.5.0-rc.1](docs/releases/v2.5.0-rc.1.md) with its matching services.
 
 Upgrading alone does not activate Native execution or change existing deployment
 behavior. On an explicitly enabled Pipeline installation, the built-in **Apply**

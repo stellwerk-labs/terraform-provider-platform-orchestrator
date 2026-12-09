@@ -9,10 +9,8 @@ description: |-
 
 # platform-orchestrator_native_agent_runner (Data Source) (RC)
 
-> **RC feature:** This page describes Deployment Pipelines in the coordinated
-> release candidate (Provider `2.5.0-rc.1`). Pipelines are not available in the
-> current stable release from `main`. Use matching Pipeline RC components; Native
-> execution requires explicit operator activation.
+> **RC feature:** Use provider `2.5.0-rc.1` with its matching services to read a
+> Native Agent Runner registration. Native execution requires explicit operator activation.
 
 Reads a native Agent registration and its public immutable UUID. Does not enroll, initialize or activate execution.
 

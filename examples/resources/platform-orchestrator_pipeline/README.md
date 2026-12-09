@@ -1,9 +1,7 @@
-# Project pipeline draft (RC)
+# Project pipeline draft
 
-> **RC feature:** This page describes Deployment Pipelines in the coordinated
-> release candidate (Provider `2.5.0-rc.1`). Pipelines are not available in the
-> current stable release from `main`. Use matching Pipeline RC components; Native
-> execution requires explicit operator activation.
+Use provider 2.5 with compatible Core and Data Plane services. For the release
+candidate, use provider `2.5.0-rc.1` with its matching services.
 
 The reviewed YAML document is shared with the Console, API and `octl` pipeline commands. JSON may be loaded directly with `file()`. YAML is converted with `jsonencode(yamldecode(file(...)))`; comments and formatting are not persisted in Terraform state.
 
