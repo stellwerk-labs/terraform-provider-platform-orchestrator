@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
@@ -15,28 +16,28 @@ import (
 )
 
 const deploymentScaffold = `
-resource "random_id" "r" {
-  byte_length = 4
+locals {
+  suffix = %[1]q
 }
 
 resource "platform-orchestrator_project" "project" {
-  id           = "project-${random_id.r.hex}"
+  id           = "project-${local.suffix}"
 }
 
 resource "platform-orchestrator_kubernetes_agent_runner" "runner" {
-  id = "runner-${random_id.r.hex}"
+  id = "runner-${local.suffix}"
   runner_configuration = {
-    key = %q
+    key = %[2]q
     job = {
-      namespace = %q
-      service_account = %q
-      pod_template = %q
+      namespace = %[3]q
+      service_account = %[4]q
+      pod_template = %[5]q
     }
   }
   state_storage_configuration = {
     type = "kubernetes"
     kubernetes_configuration = {
-      namespace = %q
+      namespace = %[3]q
     }
   }
 }
@@ -47,11 +48,11 @@ resource "platform-orchestrator_runner_rule" "rrule" {
 }
 
 resource "platform-orchestrator_environment_type" "env_type" {
-  id           = "env-type-${random_id.r.hex}"
+  id           = "env-type-${local.suffix}"
 }
 
 resource "platform-orchestrator_environment" "env" {
-  id           = "env-${random_id.r.hex}"
+  id           = "env-${local.suffix}"
   project_id   = platform-orchestrator_project.project.id
   env_type_id  = platform-orchestrator_environment_type.env_type.id
   depends_on   = [platform-orchestrator_runner_rule.rrule]
@@ -100,11 +101,10 @@ func TestAccDeploymentResource(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	scaffold := fmt.Sprintf(deploymentScaffold, fixture.publicKey, fixture.config.namespace, fixture.config.jobSA, string(podTemplate), fixture.config.namespace)
+	scaffold := fmt.Sprintf(deploymentScaffold, uuid.NewString()[:8], fixture.publicKey, fixture.config.namespace, fixture.config.jobSA, string(podTemplate))
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
-		ExternalProviders:        map[string]resource.ExternalProvider{"random": {Source: "hashicorp/random", VersionConstraint: "3.7.2"}},
 		Steps: []resource.TestStep{{Config: scaffold, Check: func(state *terraform.State) error {
 			project := state.RootModule().Resources["platform-orchestrator_project.project"].Primary.ID
 			environment := state.RootModule().Resources["platform-orchestrator_environment.env"].Primary.ID
