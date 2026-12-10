@@ -28,7 +28,7 @@ jobs:
     if: github.repository == 'stellwerk-labs/terraform-provider-platform-orchestrator'
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     concurrency:
       group: release-${{ github.repository }}
       cancel-in-progress: false
