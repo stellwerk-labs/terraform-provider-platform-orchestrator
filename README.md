@@ -4,9 +4,9 @@ This repo holds the source code for the Platform Orchestrator terraform provider
 
 ## Deployment Pipelines
 
-Deployment Pipeline resources require provider 2.5 and compatible Core and
-Data Plane services. Provider 2.4.0 predates these resources. To use the coordinated
-release candidate, pair [v2.5.0-rc.1](docs/releases/v2.5.0-rc.1.md) with its matching services.
+Use provider [v2.5.1](docs/releases/v2.5.1.md) with compatible Core and Data
+Plane services for Deployment Pipeline resources. Provider 2.4.0 predates
+these resources.
 
 Upgrading alone does not activate Native execution or change existing deployment
 behavior. On an explicitly enabled Pipeline installation, the built-in **Apply**

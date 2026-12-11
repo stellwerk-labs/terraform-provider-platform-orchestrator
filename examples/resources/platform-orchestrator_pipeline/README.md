@@ -1,7 +1,6 @@
 # Project pipeline draft
 
-Use provider 2.5 with compatible Core and Data Plane services. For the release
-candidate, use provider `2.5.0-rc.1` with its matching services.
+Use provider `2.5.1` with compatible Core and Data Plane services.
 
 The reviewed YAML document is shared with the Console, API and `octl` pipeline commands. JSON may be loaded directly with `file()`. YAML is converted with `jsonencode(yamldecode(file(...)))`; comments and formatting are not persisted in Terraform state.
 
